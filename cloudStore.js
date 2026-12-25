@@ -1,80 +1,137 @@
-/* cloudStore: optimistic local mirror + remote write with rollback on failure.
-   Backend is pluggable: Firestore REST / Supabase. Configure BACKEND below. */
-import { validateUser, defaultUser } from './schema.js';
+/* cloudStore: local mirror + optional remote sync without destructive rollback. */
+import { validateUser, defaultUser } from "./schema.js";
 
-/* Backend is injected via configureStore(), never hard-coded or read from globals.
-   Firestore-style document path: users/{uid}. Security rules must mirror it:
-     match /users/{uid} {
-       allow read, write: if request.auth != null && request.auth.uid == uid;
-     }
-   The REST adapter below maps loadUser/update onto the same users/{uid} document. */
-const BACKEND = { type:'none', endpoint:'', apiKey:'' };
-export function configureStore(cfg){
-  cfg = cfg || {};
-  BACKEND.type = cfg.type || 'none';
-  BACKEND.endpoint = (cfg.endpoint || '').replace(/\/+$/, '');
-  BACKEND.apiKey = cfg.apiKey || '';
-  return { configured: BACKEND.type !== 'none' && !!BACKEND.endpoint };
-}
-/* Users may only ever touch their own document. */
-export function userPath(uid){ return '/users/' + encodeURIComponent(uid) + '.json'; }
+const BACKEND = { type: "none", endpoint: "", apiKey: "", idToken: "" };
 const listeners = new Set();
-let current = null;       // validated in-memory user doc
+let current = null;
 let saving = false;
 
-export function getUser(){ return current; }
-export function subscribe(fn){ listeners.add(fn); return ()=>listeners.delete(fn); }
-function emit(){ listeners.forEach(fn=>fn(current)); }
+const mirrorKey = (uid) => `kognis_mirror_${uid}`;
+const dirtyKey = (uid) => `kognis_dirty_${uid}`;
 
-export function setStatus(s, err){ const el=document.getElementById('syncStatus'); if(el){ el.textContent=s; el.classList.toggle('err',!!err);} }
+export function configureStore(cfg = {}) {
+  BACKEND.type = cfg.type || "none";
+  BACKEND.endpoint = (cfg.endpoint || "").replace(/\/+$/, "");
+  BACKEND.apiKey = cfg.apiKey || "";
+  BACKEND.idToken = cfg.idToken || "";
+  return { configured: BACKEND.type !== "none" && !!BACKEND.endpoint };
+}
 
-async function rest(path, opts){
-  if(BACKEND.type==='none') throw new Error('backend-not-configured');
-  const res = await fetch(BACKEND.endpoint+path, Object.assign({
-    headers:{'Content-Type':'application/json','Authorization':'Bearer '+BACKEND.apiKey}
-  }, opts));
-  if(!res.ok) throw new Error('http '+res.status);
+export function setAuthToken(idToken) { BACKEND.idToken = idToken || ""; }
+export function userPath(uid) { return "/users/" + encodeURIComponent(uid) + ".json"; }
+export function getUser() { return current; }
+export function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+function emit() { listeners.forEach((fn) => fn(current)); }
+
+export function setStatus(s, err) {
+  const el = document.getElementById("syncStatus");
+  if (el) { el.textContent = s; el.classList.toggle("err", !!err); }
+}
+
+function readMirror(uid) {
+  try { return JSON.parse(localStorage.getItem(mirrorKey(uid)) || "null"); } catch { return null; }
+}
+function writeMirror(uid, doc, dirty = false) {
+  try {
+    localStorage.setItem(mirrorKey(uid), JSON.stringify(doc));
+    if (dirty) localStorage.setItem(dirtyKey(uid), "1");
+    else localStorage.removeItem(dirtyKey(uid));
+  } catch {}
+}
+
+async function rest(path, opts = {}) {
+  if (BACKEND.type === "none" || !BACKEND.endpoint) throw new Error("backend-not-configured");
+  const bearer = BACKEND.idToken || BACKEND.apiKey;
+  const res = await fetch(BACKEND.endpoint + path, {
+    ...opts,
+    headers: {
+      "Content-Type": "application/json",
+      ...(bearer ? { Authorization: "Bearer " + bearer } : {}),
+      ...(opts.headers || {}),
+    },
+  });
+  if (!res.ok) throw new Error("http " + res.status);
   return res.json();
 }
 
-export async function loadUser(uid){
-  setStatus('Syncing…');
-  try{
-    const raw = await rest(userPath(uid),{method:'GET'});
-    current = validateUser(raw && raw.uid ? raw : defaultUser(uid, raw&&raw.profile||{}));
-    setStatus('Saved');
-  }catch(e){
-    // record missing -> create
-    current = defaultUser(uid,{displayName:'Student'});
-    try{ await rest(userPath(uid),{method:'PUT',body:JSON.stringify(current)}); setStatus('Saved'); }
-    catch(e2){ setStatus('Offline queued', true); }
+export async function loadUser(uid, profile = {}) {
+  setStatus("Syncing…");
+  const localRaw = readMirror(uid);
+  const isDirty = !!localStorage.getItem(dirtyKey(uid));
+
+  if (localRaw) {
+    current = validateUser({
+      ...localRaw,
+      uid,
+      profile: {
+        ...localRaw.profile,
+        ...profile,
+        displayName: localRaw.profile?.displayName || profile.displayName || "Student",
+      },
+    });
+    emit();
+  }
+
+  try {
+    const remote = await rest(userPath(uid), { method: "GET" });
+    const remoteDoc = validateUser(remote && remote.uid ? remote : defaultUser(uid, profile));
+    if (isDirty && current && (current.profile?.updatedAt || 0) > (remoteDoc.profile?.updatedAt || 0)) {
+      await rest(userPath(uid), { method: "PUT", body: JSON.stringify(current) });
+      writeMirror(uid, current, false);
+      setStatus("Saved");
+    } else {
+      current = remoteDoc;
+      writeMirror(uid, current, false);
+      setStatus("Saved");
+    }
+  } catch {
+    if (!current) current = defaultUser(uid, profile);
+    writeMirror(uid, current, BACKEND.type !== "none" && !!BACKEND.endpoint);
+    setStatus(BACKEND.type === "none" ? "Local mode (no DB)" : "Offline queued", BACKEND.type !== "none");
   }
   emit();
   return current;
 }
 
-/* Optimistic update: apply to mirror, emit, then write; rollback on failure. */
-export async function update(mutator){
-  if(!current) return;
-  const prev = JSON.parse(JSON.stringify(current));
+export async function update(mutator) {
+  if (!current) return;
   mutator(current);
-  current.updatedAt = Date.now();
+  current.profile = current.profile || {};
+  current.profile.updatedAt = Date.now();
+  writeMirror(current.uid, current, true);
   emit();
-  setStatus('Syncing…'); saving = true;
-  try{
-    await rest(userPath(current.uid),{method:'PUT',body:JSON.stringify(current)});
-    setStatus('Saved');
-  }catch(e){
-    current = prev; emit(); setStatus('Offline — change rolled back', true);
-  }
-  saving = false;
-}
-export function isSaving(){ return saving; }
 
-/* Privacy toggle: persisted through the same optimistic update path as all stats. */
-export async function setLeaderboardVisibility(visible){
-  return update(u=>{
-    u.visibility = u.visibility || { leaderboard:true };
-    u.visibility.leaderboard = visible !== false;   // only explicit false opts out
+  if (BACKEND.type === "none" || !BACKEND.endpoint) {
+    setStatus("Local mode (no DB)");
+    return;
+  }
+
+  setStatus("Syncing…");
+  saving = true;
+  try {
+    await rest(userPath(current.uid), { method: "PUT", body: JSON.stringify(current) });
+    writeMirror(current.uid, current, false);
+    setStatus("Saved");
+  } catch {
+    setStatus("Offline queued", true);
+  } finally {
+    saving = false;
+  }
+}
+
+export function clearLocalMirror(uid) {
+  if (!uid) return;
+  try {
+    localStorage.removeItem(mirrorKey(uid));
+    localStorage.removeItem(dirtyKey(uid));
+  } catch {}
+}
+
+export function isSaving() { return saving; }
+
+export async function setLeaderboardVisibility(visible) {
+  return update((u) => {
+    u.visibility = u.visibility || { leaderboard: true };
+    u.visibility.leaderboard = visible !== false;
   });
 }

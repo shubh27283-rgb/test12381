@@ -1,18 +1,8 @@
-/* copyLock: best-effort copy deterrent on non-input study surfaces.
-   NOT DRM. Blocks copy/cut/contextmenu only when the event target is not an
-   editable field, so typing, pasting into inputs and text editing still work.
-   Surfaces opt in by adding class "study-lock" (see base.css). */
 const EDITABLE = 'input, textarea, [contenteditable], [contenteditable="true"]';
-function isEditable(t){
-  if(!t || !t.closest) return false;
-  return !!t.closest(EDITABLE);
-}
-function inLockedSurface(t){
-  return !!(t && t.closest && t.closest('.study-lock'));
-}
+function isEditable(t){ return !!(t && t.closest && t.closest(EDITABLE)); }
+function inLockedSurface(t){ return !!(t && t.closest && t.closest('.study-lock')); }
 function guard(e){
-  if(isEditable(e.target)) return;                 // never block typing/editing
-  if(!inLockedSurface(e.target)) return;           // only inside study surfaces
+  if(isEditable(e.target) || !inLockedSurface(e.target)) return;
   e.preventDefault();
   try{ e.stopPropagation(); }catch(_){}
 }

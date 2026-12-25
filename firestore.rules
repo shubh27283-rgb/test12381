@@ -1,15 +1,12 @@
 rules_version = '2';
-// Kognis — Firestore security rules. Mirrors the REST adapter path users/{uid}.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
-      // Nested collections under a user doc stay owner-only as well.
       match /{sub=**} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
     }
-    // Nothing else is client-writable.
     match /{document=**} {
       allow read, write: if false;
     }

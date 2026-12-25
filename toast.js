@@ -1,8 +1,8 @@
-/* Non-blocking toast notifications */
-let t;
-export function toast(msg, ms=2200){
-  const el=document.getElementById('toast');
+export function toast(msg){
+  const el = document.getElementById('toast');
   if(!el) return;
-  el.textContent=msg; el.classList.add('on');
-  clearTimeout(t); t=setTimeout(()=>el.classList.remove('on'), ms);
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('on'), 2200);
 }

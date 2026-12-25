@@ -1,202 +1,47 @@
 {
- "042": {
-  "name": "Physics",
-  "units": [
-   {
-    "id": "042-01",
-    "name": "Electric Charges & Fields",
-    "w": 2
-   },
-   {
-    "id": "042-02",
-    "name": "Electrostatic Potential & Capacitance",
-    "w": 2
-   },
-   {
-    "id": "042-03",
-    "name": "Current Electricity",
-    "w": 2
-   },
-   {
-    "id": "042-04",
-    "name": "Moving Charges & Magnetism",
-    "w": 2
-   },
-   {
-    "id": "042-05",
-    "name": "Magnetism & Matter",
-    "w": 1
-   },
-   {
-    "id": "042-06",
-    "name": "Electromagnetic Induction",
-    "w": 2
-   },
-   {
-    "id": "042-07",
-    "name": "Alternating Current",
-    "w": 1
-   },
-   {
-    "id": "042-08",
-    "name": "Electromagnetic Waves",
-    "w": 1
-   },
-   {
-    "id": "042-09",
-    "name": "Ray Optics & Optical Instruments",
-    "w": 2
-   },
-   {
-    "id": "042-10",
-    "name": "Wave Optics",
-    "w": 1
-   },
-   {
-    "id": "042-11",
-    "name": "Dual Nature of Radiation & Matter",
-    "w": 1
-   },
-   {
-    "id": "042-12",
-    "name": "Atoms",
-    "w": 1
-   },
-   {
-    "id": "042-13",
-    "name": "Nuclei",
-    "w": 1
-   },
-   {
-    "id": "042-14",
-    "name": "Semiconductor Electronics",
-    "w": 2
-   }
-  ]
- },
- "043": {
-  "name": "Chemistry",
-  "units": [
-   {
-    "id": "043-01",
-    "name": "Solutions",
-    "w": 2
-   },
-   {
-    "id": "043-02",
-    "name": "Electrochemistry",
-    "w": 2
-   },
-   {
-    "id": "043-03",
-    "name": "Chemical Kinetics",
-    "w": 2
-   },
-   {
-    "id": "043-04",
-    "name": "d- & f-Block Elements",
-    "w": 1
-   },
-   {
-    "id": "043-05",
-    "name": "Coordination Compounds",
-    "w": 2
-   },
-   {
-    "id": "043-06",
-    "name": "Haloalkanes & Haloarenes",
-    "w": 1
-   },
-   {
-    "id": "043-07",
-    "name": "Alcohols, Phenols & Ethers",
-    "w": 1
-   },
-   {
-    "id": "043-08",
-    "name": "Aldehydes, Ketones & Carboxylic Acids",
-    "w": 2
-   },
-   {
-    "id": "043-09",
-    "name": "Amines",
-    "w": 1
-   },
-   {
-    "id": "043-10",
-    "name": "Biomolecules",
-    "w": 1
-   }
-  ]
- },
- "041": {
-  "name": "Mathematics",
-  "units": [
-   {
-    "id": "041-01",
-    "name": "Relations & Functions",
-    "w": 1
-   },
-   {
-    "id": "041-02",
-    "name": "Inverse Trigonometric Functions",
-    "w": 1
-   },
-   {
-    "id": "041-03",
-    "name": "Matrices",
-    "w": 2
-   },
-   {
-    "id": "041-04",
-    "name": "Determinants",
-    "w": 2
-   },
-   {
-    "id": "041-05",
-    "name": "Continuity & Differentiability",
-    "w": 2
-   },
-   {
-    "id": "041-06",
-    "name": "Application of Derivatives",
-    "w": 2
-   },
-   {
-    "id": "041-07",
-    "name": "Integrals",
-    "w": 3
-   },
-   {
-    "id": "041-08",
-    "name": "Application of Integrals",
-    "w": 1
-   },
-   {
-    "id": "041-09",
-    "name": "Differential Equations",
-    "w": 2
-   },
-   {
-    "id": "041-10",
-    "name": "Vector Algebra",
-    "w": 2
-   },
-   {
-    "id": "041-11",
-    "name": "Three Dimensional Geometry",
-    "w": 2
-   },
-   {
-    "id": "041-12",
-    "name": "Linear Programming",
-    "w": 1
-   },
-   {
-    "id": "041-13",
-    "name": "Probability",
-    "w": 2
-   }
-  ]
- }
+  "042": {
+    "name": "Physics",
+    "units": [
+      {
+        "id": "u1",
+        "name": "Electrostatics",
+        "w": 1
+      },
+      {
+        "id": "u2",
+        "name": "Current Electricity",
+        "w": 1
+      }
+    ]
+  },
+  "043": {
+    "name": "Chemistry",
+    "units": [
+      {
+        "id": "u1",
+        "name": "Solutions",
+        "w": 1
+      },
+      {
+        "id": "u2",
+        "name": "Electrochemistry",
+        "w": 1
+      }
+    ]
+  },
+  "041": {
+    "name": "Mathematics",
+    "units": [
+      {
+        "id": "u1",
+        "name": "Matrices & Determinants",
+        "w": 1
+      },
+      {
+        "id": "u2",
+        "name": "Integrals",
+        "w": 1
+      }
+    ]
+  }
 }
