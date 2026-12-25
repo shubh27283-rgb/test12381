@@ -84,3 +84,12 @@ export async function applyPenalty(amount, source){
 }
 export function guardState(){ return guardStatus(current); }
 export const GUARD_LIMITS = GUARD;
+
+/* v1-UI compatibility: the v1 account modal exposes a "Clear local mirror"
+   reset button. v3 is cloud-only, so this clears the in-memory mirror and any
+   legacy localStorage keys, then re-hydrates from the backend on next load. */
+export function clearLocalMirror(uid){
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('kognis')).forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  current = null;
+  emit();
+}

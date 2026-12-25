@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./base.css">
 <link rel="stylesheet" href="./components.css"><link rel="stylesheet" href="./animations.css">
 <script>
-    window.KOGNIS_CONFIG = {
+  window.KOGNIS_CONFIG = {
     clientId: '620848174390-55fv7nfdulqnss3ta4d4pupqjebjou0g.apps.googleusercontent.com',
+    googleClientId: '620848174390-55fv7nfdulqnss3ta4d4pupqjebjou0g.apps.googleusercontent.com',
     storeType: 'none',
     storeEndpoint: '',
     storeApiKey: ''
@@ -20,66 +21,104 @@
 </head>
 <body data-theme="light" data-p="indigo">
 
+<!-- 1. AUTH GATE -->
 <div id="authGate" class="auth" style="min-height:100vh;display:grid;place-items:center">
   <div class="auth-card">
     <div class="logo">◆</div>
     <h1 style="font-size:22px">Kognis</h1>
-    <p class="hint" style="margin-top:6px">Sign in to sync your progress. No guest mode — your data lives in the cloud.</p>
-    <div id="gsiBtn" style="display:flex;justify-content:center;margin-top:8px"></div>
+    <p class="hint" style="margin-top:6px">CBSE 2027 · Sign in with Google to sync your workspace.</p>
+    <div id="gsiBtn" style="display:flex;justify-content:center;margin-top:12px"></div>
   </div>
 </div>
 
-<div id="appShell" class="hidden">
-<header class="top"><div class="hrow">
-  <!-- top-left diamond: single unified Profile / Settings trigger -->
-  <button class="brand as-btn" id="profileTrigger" title="Profile &amp; settings">
-    <span class="logo" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a),var(--a2))">◆</span>
-    <b>Kognis</b><span class="caret">▾</span>
-  </button>
-  <button class="chip as-btn" id="streamTrigger" title="Change stream"><span id="hudStream">PCM</span> ▾</button>
-  <div class="sp"></div>
-  <span id="syncStatus">Saved</span>
-  <span class="chip" id="hudXp">0 XP</span>
-  <span class="chip" id="hudStreak">0🔥</span>
-  <!-- leaderboard replaces the old settings gear -->
-  <button class="ib" id="leaderTrigger" title="Leaderboard">🏆</button>
-  <button class="ib" id="signOutBtn" title="Sign out">⎋</button>
-</div></header>
-
-<nav><div class="navrow">
-  <button class="nb on" data-v="home">Overview</button>
-  <button class="nb" data-v="flash">Flashcards</button>
-  <button class="nb" data-v="syl">Board Syllabus</button>
-  <button class="nb" data-v="pyq">PYQ</button>
-  <button class="nb" data-v="corner">JEE Corner</button>
-  <button class="nb" data-v="focus">Focus</button>
-  <button class="nb" data-v="leader">Leaderboard</button>
-</div></nav>
-
-<div class="wrap">
-  <div id="pauseBanner" class="pause hidden"></div>
-
-  <section id="v-home" class="view">
-    <div class="card" data-board-only><h2 id="dialLabel2">Board readiness</h2>
-      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-        <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/>
-          <circle class="val" cx="60" cy="60" r="52" fill="none" stroke="var(--a)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7"/></svg>
-          <div class="ctr"><b id="dialPct">0%</b><span id="dialLabel">Board readiness</span></div></div>
-        <div style="flex:1;min-width:220px" id="homeSubs"></div>
-        <button class="btn" id="recalcBtn">Recalculate readiness</button>
-      </div></div>
-
-    <div class="card"><h2>Summary metrics</h2><div class="statgrid" id="homeStats"></div></div>
-  </section>
-
-  <section id="v-flash" class="view hidden"><div class="card study-lock"><h2>Flashcards</h2><div data-mount></div></div></section>
-  <section id="v-syl" class="view hidden"><div class="card"><h2>Syllabus &amp; revision stages</h2><div data-mount></div></div></section>
-  <section id="v-pyq" class="view hidden"><div class="card study-lock"><h2>PYQ — Previous Year Questions</h2><div data-mount></div></div></section>
-  <section id="v-corner" class="view hidden"><div class="card"><h2>Exam corner</h2><div data-mount></div></div></section>
-  <section id="v-focus" class="view hidden"><div class="card"><h2>Focus mode</h2><div data-mount></div></div></section>
-  <section id="v-leader" class="view hidden"><div class="card"><h2>Leaderboard</h2><div data-mount></div></div></section>
+<!-- 2. STREAM SETUP MODAL -->
+<div id="streamSetupModal" class="ov hidden">
+  <div class="md">
+    <h2>Set up your workspace</h2>
+    <div class="sbt">Pick your academic stream once to load your dashboard subjects.</div>
+    <div class="sg" id="streamGrid">
+      <button class="sc2 on" data-stream="pcm"><div><b>Science (PCM)</b><i>Physics · Chem · Maths</i></div></button>
+      <button class="sc2" data-stream="pcb"><div><b>Science (PCB)</b><i>Physics · Chem · Biology</i></div></button>
+      <button class="sc2" data-stream="pcmb"><div><b>Science (PCMB)</b><i>Physics · Chem · Maths · Bio</i></div></button>
+      <button class="sc2" data-stream="comm"><div><b>Commerce</b><i>Accounts · Eco · BST</i></div></button>
+    </div>
+    <div class="ma">
+      <button class="btn" id="saveStreamBtn">Launch dashboard →</button>
+    </div>
+  </div>
 </div>
-<footer style="text-align:center;color:var(--muted);font-size:11.5px;padding:0 16px 34px">Cloud-synced · signed in via Google</footer>
+
+<!-- 3. MAIN DASHBOARD -->
+<div id="appShell" class="hidden">
+  <header class="top"><div class="hrow">
+    <div class="brand"><span class="logo">◆</span><b>Kognis</b></div>
+    <div class="sp"></div>
+    <span id="syncStatus">Local mode (no DB)</span>
+    <span class="chip" id="hudXp">0 XP</span>
+    <span class="chip" id="hudStreak">0🔥</span>
+    <button class="ib" id="accountBtn" title="Account &amp; settings">👤</button>
+  </div></header>
+
+  <nav><div class="navrow">
+    <button class="nb on" data-v="home">Overview</button>
+    <button class="nb" data-v="flash">Flashcards</button>
+    <button class="nb" data-v="qbank">QBank / PYQ</button>
+    <button class="nb" data-v="focus">Focus</button>
+    <button class="nb" data-v="leader">Leaderboard</button>
+  </div></nav>
+
+  <div class="wrap">
+    <div id="pauseBanner" class="pause hidden"></div>
+    <section id="v-home" class="view">
+      <div class="card">
+        <h2>Board readiness</h2>
+        <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+          <div class="dial">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/>
+              <circle id="dialArc" class="val" cx="60" cy="60" r="52" fill="none" stroke="var(--a)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="ctr"><b id="dialPct">0%</b><span>ready</span></div>
+          </div>
+          <div style="flex:1;min-width:220px" id="homeSubs"></div>
+          <button class="btn" id="recalcBtn">Recalculate readiness</button>
+        </div>
+      </div>
+      <div class="card"><h2>Summary metrics</h2><div class="statgrid" id="homeStats"></div></div>
+    </section>
+
+    <section id="v-flash" class="view hidden"><div class="card study-lock"><h2>Flashcards</h2><div data-mount></div></div></section>
+    <section id="v-qbank" class="view hidden"><div class="card study-lock"><h2>MCQ / PYQ practice &amp; Long-Answer Framework</h2><div data-mount></div></div></section>
+    <section id="v-focus" class="view hidden"><div class="card"><h2>Focus mode</h2><div data-mount></div></div></section>
+    <section id="v-leader" class="view hidden"><div class="card"><h2>XP Leaderboard</h2><div data-mount></div></div></section>
+  </div>
+
+  <footer style="text-align:center;color:var(--muted);font-size:11.5px;padding:0 16px 34px">Kognis · Local-first mirror with optional cloud sync</footer>
+</div>
+
+<!-- 4. SEPARATE ACCOUNT MODAL -->
+<div id="accountModal" class="ov hidden">
+  <div class="md">
+    <h2>Account &amp; Privacy</h2>
+    <div class="sbt" id="accountEmail">Signed in locally</div>
+    <div class="setrow">
+      <div><b>Show me on the leaderboard</b><span>When off, you appear as "Anonymous".</span></div>
+      <label class="switch"><input type="checkbox" id="visLeaderboard" checked><span class="slider"></span></label>
+    </div>
+    <div class="setrow">
+      <div><b>Edit stream setup</b><span>Change your selected academic stream</span></div>
+      <button class="btn gh sm" id="editStreamBtn">Edit stream</button>
+    </div>
+    <div class="setrow">
+      <div><b>Clear local mirror</b><span>Removes cached progress on this device</span></div>
+      <button class="btn rd sm" id="clearLocalBtn">Reset</button>
+    </div>
+    <div id="accountModalBody"></div>
+    <div class="ma">
+      <button class="btn gh" id="closeAccountBtn">Close</button>
+      <button class="btn rd" id="accountSignOutBtn">Sign out</button>
+    </div>
+  </div>
 </div>
 
 <div id="focusOverlay" class="hidden"></div>
