@@ -1,0 +1,122 @@
+[
+ {
+  "id": "042-0001",
+  "subject": "042",
+  "chapter": "Electric Charges & Fields",
+  "year": 2023,
+  "q": "The SI unit of electric flux is:",
+  "options": [
+   "N/C",
+   "N·m²/C",
+   "C/m²",
+   "V/m"
+  ],
+  "answerIndex": 1,
+  "tag": "PYQ"
+ },
+ {
+  "id": "042-0002",
+  "subject": "042",
+  "chapter": "Current Electricity",
+  "year": 2022,
+  "q": "Drift velocity is of the order of:",
+  "options": [
+   "1 m/s",
+   "10⁻⁴ m/s",
+   "10⁴ m/s",
+   "10⁻² m/s"
+  ],
+  "answerIndex": 1,
+  "tag": "PYQ"
+ },
+ {
+  "id": "043-0003",
+  "subject": "043",
+  "chapter": "Electrochemistry",
+  "year": 2023,
+  "q": "Molar conductivity Λm equals:",
+  "options": [
+   "κ×C",
+   "κ×1000/C",
+   "κ/C",
+   "1000/κC"
+  ],
+  "answerIndex": 1,
+  "tag": "PYQ"
+ },
+ {
+  "id": "043-0004",
+  "subject": "043",
+  "chapter": "Solutions",
+  "year": 2021,
+  "q": "Which is NOT a colligative property?",
+  "options": [
+   "Osmotic pressure",
+   "Boiling point elevation",
+   "Viscosity",
+   "Freezing point depression"
+  ],
+  "answerIndex": 2,
+  "tag": "MCQ"
+ },
+ {
+  "id": "041-0005",
+  "subject": "041",
+  "chapter": "Determinants",
+  "year": 2023,
+  "q": "If |A|=4 for a 3×3 matrix, |2A| =",
+  "options": [
+   "8",
+   "16",
+   "32",
+   "64"
+  ],
+  "answerIndex": 2,
+  "tag": "PYQ"
+ },
+ {
+  "id": "041-0006",
+  "subject": "041",
+  "chapter": "Probability",
+  "year": 2022,
+  "q": "Mean of a binomial distribution is:",
+  "options": [
+   "np",
+   "npq",
+   "√(npq)",
+   "p/q"
+  ],
+  "answerIndex": 0,
+  "tag": "PYQ"
+ },
+ {
+  "id": "042-0007",
+  "subject": "042",
+  "chapter": "Ray Optics & Optical Instruments",
+  "year": 2021,
+  "q": "Power of a lens of focal length 25 cm is:",
+  "options": [
+   "+2 D",
+   "+4 D",
+   "+25 D",
+   "+0.25 D"
+  ],
+  "answerIndex": 1,
+  "tag": "MCQ"
+ },
+ {
+  "id": "043-0008",
+  "subject": "043",
+  "chapter": "Chemical Kinetics",
+  "year": 2023,
+  "q": "Half-life of a first-order reaction is:",
+  "options": [
+   "0.693/k",
+   "k/0.693",
+   "1/k",
+   "[R]₀/2k"
+  ],
+  "answerIndex": 0,
+  "tag": "PYQ"
+ }
+]

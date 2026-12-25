@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Kognis Study Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f6ef7'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white'%3E%E2%97%86%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./tokens.css"><link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./components.css"><link rel="stylesheet" href="./animations.css">
+<!-- KOGNIS_CONFIG injection point: fill before app.js loads, or leave unset to
+     run fail-closed (auth gate shows "not configured", writes roll back). -->
+<script>
+  window.KOGNIS_CONFIG = {
+    clientId: '',              // Google OAuth Web client id
+    storeType: 'none',         // 'firestore-rest' | 'supabase'
+    storeEndpoint: '',         // e.g. https://firestore.googleapis.com/v1/projects/PROJECT/databases/(default)
+    storeApiKey: ''
+  };
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body data-theme="light" data-p="indigo">
+
+<!-- AUTH GATE: nothing else is accessible until sign-in succeeds -->
+<div id="authGate" class="auth" style="min-height:100vh;display:grid;place-items:center">
+  <div class="auth-card">
+    <div class="logo">◆</div>
+    <h1 style="font-size:22px">Kognis</h1>
+    <p class="hint" style="margin-top:6px">CBSE 2027 · Sign in to sync your progress. No guest mode — your data lives in the cloud.</p>
+    <div id="gsiBtn" style="display:flex;justify-content:center;margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="appShell" class="hidden">
+<header class="top"><div class="hrow">
+  <div class="brand"><span class="logo" style="width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--a),var(--a2))">◆</span>
+    <b>Kognis</b></div>
+  <div class="sp"></div>
+  <span id="syncStatus">Saved</span>
+  <span class="chip" id="hudXp">0 XP</span>
+  <span class="chip" id="hudStreak">0🔥</span>
+  <button class="ib" id="signOutBtn" title="Sign out">⎋</button>
+</div></header>
+<nav><div class="navrow">
+  <button class="nb on" data-v="home">Overview</button>
+  <button class="nb" data-v="flash">Flashcards</button>
+  <button class="nb" data-v="qbank">QBank</button>
+  <button class="nb" data-v="focus">Focus</button>
+  <button class="nb" data-v="leader">Leaderboard</button>
+</div></nav>
+<div class="wrap">
+  <section id="v-home" class="view">
+    <div class="card"><h2>Board readiness</h2>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/>
+          <circle class="val" cx="60" cy="60" r="52" fill="none" stroke="var(--a)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7"/></svg>
+          <div class="ctr"><b id="dialPct">0%</b><span>ready</span></div></div>
+        <div style="flex:1;min-width:220px" id="homeSubs"></div>
+        <button class="btn" id="recalcBtn">Recalculate readiness</button>
+      </div></div>
+  </section>
+    <div class="card"><h2>Privacy &amp; settings</h2>
+      <div class="setrow">
+        <div><b>Show me on the leaderboard</b>
+          <span>When off, you appear as "Anonymous" — your rank and metrics stay, your name and avatar are hidden.</span></div>
+        <label class="switch"><input type="checkbox" id="visLeaderboard" checked><span class="slider"></span></label>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Copy-lock is a light deterrent on study screens, not DRM.</p>
+    </div>
+  <section id="v-flash" class="view hidden"><div class="card study-lock"><h2>Flashcards</h2><div data-mount></div></div></section>
+  <section id="v-qbank" class="view hidden"><div class="card study-lock"><h2>MCQ / PYQ practice</h2><div data-mount></div></div></section>
+  <section id="v-focus" class="view hidden"><div class="card"><h2>Focus mode</h2><div data-mount></div></div></section>
+  <section id="v-leader" class="view hidden"><div class="card"><h2>Leaderboard</h2><div data-mount></div></div></section>
+</div>
+<footer style="text-align:center;color:var(--muted);font-size:11.5px;padding:0 16px 34px">Cloud-synced · signed in via Google</footer>
+</div>
+
+<div id="focusOverlay" class="hidden"></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body></html>
