@@ -1,0 +1,619 @@
+{
+ "streams": {
+  "PCB": {
+   "label": "PCB \u2014 Board + NEET Corner",
+   "board": [
+    "042",
+    "043",
+    "041"
+   ],
+   "corner": "NEET"
+  },
+  "PCM": {
+   "label": "PCM \u2014 Board + JEE Corner",
+   "board": [
+    "042",
+    "043",
+    "041"
+   ],
+   "corner": "JEE"
+  },
+  "JEE": {
+   "label": "JEE \u2014 Dedicated Mode",
+   "board": [],
+   "corner": "JEE",
+   "syllabus": "JEE",
+   "hideBoard": true
+  },
+  "NEET": {
+   "label": "NEET \u2014 Dedicated Mode",
+   "board": [],
+   "corner": "NEET",
+   "syllabus": "NEET",
+   "hideBoard": true
+  }
+ },
+ "boardSyllabus": {
+  "042": {
+   "name": "Physics",
+   "units": [
+    {
+     "id": "042-01",
+     "name": "Electric Charges & Fields",
+     "w": 2,
+     "chapters": [
+      "Electric Charges & Fields"
+     ]
+    },
+    {
+     "id": "042-02",
+     "name": "Electrostatic Potential & Capacitance",
+     "w": 2,
+     "chapters": [
+      "Electrostatic Potential & Capacitance"
+     ]
+    },
+    {
+     "id": "042-03",
+     "name": "Current Electricity",
+     "w": 2,
+     "chapters": [
+      "Current Electricity"
+     ]
+    },
+    {
+     "id": "042-04",
+     "name": "Moving Charges & Magnetism",
+     "w": 2,
+     "chapters": [
+      "Moving Charges & Magnetism"
+     ]
+    },
+    {
+     "id": "042-05",
+     "name": "Magnetism & Matter",
+     "w": 1,
+     "chapters": [
+      "Magnetism & Matter"
+     ]
+    },
+    {
+     "id": "042-06",
+     "name": "Electromagnetic Induction",
+     "w": 2,
+     "chapters": [
+      "Electromagnetic Induction"
+     ]
+    },
+    {
+     "id": "042-07",
+     "name": "Alternating Current",
+     "w": 1,
+     "chapters": [
+      "Alternating Current"
+     ]
+    },
+    {
+     "id": "042-08",
+     "name": "Electromagnetic Waves",
+     "w": 1,
+     "chapters": [
+      "Electromagnetic Waves"
+     ]
+    },
+    {
+     "id": "042-09",
+     "name": "Ray Optics & Optical Instruments",
+     "w": 2,
+     "chapters": [
+      "Ray Optics & Optical Instruments"
+     ]
+    },
+    {
+     "id": "042-10",
+     "name": "Wave Optics",
+     "w": 1,
+     "chapters": [
+      "Wave Optics"
+     ]
+    },
+    {
+     "id": "042-11",
+     "name": "Dual Nature of Radiation & Matter",
+     "w": 1,
+     "chapters": [
+      "Dual Nature of Radiation & Matter"
+     ]
+    },
+    {
+     "id": "042-12",
+     "name": "Atoms",
+     "w": 1,
+     "chapters": [
+      "Atoms"
+     ]
+    },
+    {
+     "id": "042-13",
+     "name": "Nuclei",
+     "w": 1,
+     "chapters": [
+      "Nuclei"
+     ]
+    },
+    {
+     "id": "042-14",
+     "name": "Semiconductor Electronics",
+     "w": 2,
+     "chapters": [
+      "Semiconductor Electronics"
+     ]
+    }
+   ]
+  },
+  "043": {
+   "name": "Chemistry",
+   "units": [
+    {
+     "id": "043-01",
+     "name": "Solutions",
+     "w": 2,
+     "chapters": [
+      "Solutions"
+     ]
+    },
+    {
+     "id": "043-02",
+     "name": "Electrochemistry",
+     "w": 2,
+     "chapters": [
+      "Electrochemistry"
+     ]
+    },
+    {
+     "id": "043-03",
+     "name": "Chemical Kinetics",
+     "w": 2,
+     "chapters": [
+      "Chemical Kinetics"
+     ]
+    },
+    {
+     "id": "043-04",
+     "name": "d- & f-Block Elements",
+     "w": 1,
+     "chapters": [
+      "d- & f-Block Elements"
+     ]
+    },
+    {
+     "id": "043-05",
+     "name": "Coordination Compounds",
+     "w": 2,
+     "chapters": [
+      "Coordination Compounds"
+     ]
+    },
+    {
+     "id": "043-06",
+     "name": "Haloalkanes & Haloarenes",
+     "w": 1,
+     "chapters": [
+      "Haloalkanes & Haloarenes"
+     ]
+    },
+    {
+     "id": "043-07",
+     "name": "Alcohols, Phenols & Ethers",
+     "w": 1,
+     "chapters": [
+      "Alcohols, Phenols & Ethers"
+     ]
+    },
+    {
+     "id": "043-08",
+     "name": "Aldehydes, Ketones & Carboxylic Acids",
+     "w": 2,
+     "chapters": [
+      "Aldehydes, Ketones & Carboxylic Acids"
+     ]
+    },
+    {
+     "id": "043-09",
+     "name": "Amines",
+     "w": 1,
+     "chapters": [
+      "Amines"
+     ]
+    },
+    {
+     "id": "043-10",
+     "name": "Biomolecules",
+     "w": 1,
+     "chapters": [
+      "Biomolecules"
+     ]
+    }
+   ]
+  },
+  "041": {
+   "name": "Mathematics",
+   "units": [
+    {
+     "id": "041-01",
+     "name": "Relations & Functions",
+     "w": 1,
+     "chapters": [
+      "Relations & Functions"
+     ]
+    },
+    {
+     "id": "041-02",
+     "name": "Inverse Trigonometric Functions",
+     "w": 1,
+     "chapters": [
+      "Inverse Trigonometric Functions"
+     ]
+    },
+    {
+     "id": "041-03",
+     "name": "Matrices",
+     "w": 2,
+     "chapters": [
+      "Matrices"
+     ]
+    },
+    {
+     "id": "041-04",
+     "name": "Determinants",
+     "w": 2,
+     "chapters": [
+      "Determinants"
+     ]
+    },
+    {
+     "id": "041-05",
+     "name": "Continuity & Differentiability",
+     "w": 2,
+     "chapters": [
+      "Continuity & Differentiability"
+     ]
+    },
+    {
+     "id": "041-06",
+     "name": "Application of Derivatives",
+     "w": 2,
+     "chapters": [
+      "Application of Derivatives"
+     ]
+    },
+    {
+     "id": "041-07",
+     "name": "Integrals",
+     "w": 3,
+     "chapters": [
+      "Integrals"
+     ]
+    },
+    {
+     "id": "041-08",
+     "name": "Application of Integrals",
+     "w": 1,
+     "chapters": [
+      "Application of Integrals"
+     ]
+    },
+    {
+     "id": "041-09",
+     "name": "Differential Equations",
+     "w": 2,
+     "chapters": [
+      "Differential Equations"
+     ]
+    },
+    {
+     "id": "041-10",
+     "name": "Vector Algebra",
+     "w": 2,
+     "chapters": [
+      "Vector Algebra"
+     ]
+    },
+    {
+     "id": "041-11",
+     "name": "Three Dimensional Geometry",
+     "w": 2,
+     "chapters": [
+      "Three Dimensional Geometry"
+     ]
+    },
+    {
+     "id": "041-12",
+     "name": "Linear Programming",
+     "w": 1,
+     "chapters": [
+      "Linear Programming"
+     ]
+    },
+    {
+     "id": "041-13",
+     "name": "Probability",
+     "w": 2,
+     "chapters": [
+      "Probability"
+     ]
+    }
+   ]
+  }
+ },
+ "jeeSyllabus": {
+  "JEE-PHY": {
+   "name": "Physics (JEE Main/Adv)",
+   "units": [
+    {
+     "id": "JPH-01",
+     "name": "Kinematics & Laws of Motion",
+     "w": 2,
+     "chapters": [
+      "Kinematics",
+      "Laws of Motion"
+     ]
+    },
+    {
+     "id": "JPH-02",
+     "name": "Work, Energy & Power",
+     "w": 1,
+     "chapters": [
+      "Work Energy Power"
+     ]
+    },
+    {
+     "id": "JPH-03",
+     "name": "Rotational Motion",
+     "w": 2,
+     "chapters": [
+      "Rotational Motion"
+     ]
+    },
+    {
+     "id": "JPH-04",
+     "name": "Electrostatics & Current",
+     "w": 2,
+     "chapters": [
+      "Electrostatics",
+      "Current Electricity"
+     ]
+    },
+    {
+     "id": "JPH-05",
+     "name": "Magnetism & EMI",
+     "w": 2,
+     "chapters": [
+      "Magnetism",
+      "EMI & AC"
+     ]
+    },
+    {
+     "id": "JPH-06",
+     "name": "Optics & Modern Physics",
+     "w": 2,
+     "chapters": [
+      "Ray & Wave Optics",
+      "Modern Physics"
+     ]
+    }
+   ]
+  },
+  "JEE-CHE": {
+   "name": "Chemistry (JEE Main/Adv)",
+   "units": [
+    {
+     "id": "JCH-01",
+     "name": "Physical Chemistry",
+     "w": 2,
+     "chapters": [
+      "Mole Concept",
+      "Thermodynamics",
+      "Equilibrium"
+     ]
+    },
+    {
+     "id": "JCH-02",
+     "name": "Chemical Kinetics & Electrochem",
+     "w": 2,
+     "chapters": [
+      "Chemical Kinetics",
+      "Electrochemistry"
+     ]
+    },
+    {
+     "id": "JCH-03",
+     "name": "Inorganic Chemistry",
+     "w": 2,
+     "chapters": [
+      "Periodic Table",
+      "Coordination Compounds"
+     ]
+    },
+    {
+     "id": "JCH-04",
+     "name": "Organic Chemistry",
+     "w": 2,
+     "chapters": [
+      "GOC",
+      "Hydrocarbons",
+      "Carbonyl Compounds"
+     ]
+    }
+   ]
+  },
+  "JEE-MAT": {
+   "name": "Mathematics (JEE Main/Adv)",
+   "units": [
+    {
+     "id": "JMT-01",
+     "name": "Algebra",
+     "w": 2,
+     "chapters": [
+      "Quadratic Equations",
+      "Sequences & Series",
+      "Complex Numbers"
+     ]
+    },
+    {
+     "id": "JMT-02",
+     "name": "Trigonometry",
+     "w": 1,
+     "chapters": [
+      "Trigonometric Ratios & Identities"
+     ]
+    },
+    {
+     "id": "JMT-03",
+     "name": "Calculus",
+     "w": 3,
+     "chapters": [
+      "Limits & Continuity",
+      "Differentiability",
+      "Definite Integrals"
+     ]
+    },
+    {
+     "id": "JMT-04",
+     "name": "Coordinate Geometry",
+     "w": 2,
+     "chapters": [
+      "Straight Lines",
+      "Conic Sections"
+     ]
+    },
+    {
+     "id": "JMT-05",
+     "name": "Vectors & 3D",
+     "w": 2,
+     "chapters": [
+      "Vectors",
+      "Three Dimensional Geometry"
+     ]
+    }
+   ]
+  }
+ },
+ "neetSyllabus": {
+  "NEET-BIO": {
+   "name": "Biology (NEET)",
+   "units": [
+    {
+     "id": "NBI-01",
+     "name": "Cell Structure & Function",
+     "w": 2,
+     "chapters": [
+      "Cell: The Unit of Life",
+      "Biomolecules"
+     ]
+    },
+    {
+     "id": "NBI-02",
+     "name": "Plant Physiology",
+     "w": 2,
+     "chapters": [
+      "Photosynthesis",
+      "Respiration in Plants"
+     ]
+    },
+    {
+     "id": "NBI-03",
+     "name": "Human Physiology",
+     "w": 3,
+     "chapters": [
+      "Digestion & Absorption",
+      "Breathing & Exchange of Gases",
+      "Body Fluids & Circulation"
+     ]
+    },
+    {
+     "id": "NBI-04",
+     "name": "Genetics & Evolution",
+     "w": 2,
+     "chapters": [
+      "Principles of Inheritance",
+      "Molecular Basis of Inheritance"
+     ]
+    },
+    {
+     "id": "NBI-05",
+     "name": "Ecology",
+     "w": 2,
+     "chapters": [
+      "Organisms & Populations",
+      "Ecosystem"
+     ]
+    }
+   ]
+  },
+  "NEET-PHY": {
+   "name": "Physics (NEET)",
+   "units": [
+    {
+     "id": "NPH-01",
+     "name": "Mechanics",
+     "w": 2,
+     "chapters": [
+      "Laws of Motion",
+      "Work Energy Power"
+     ]
+    },
+    {
+     "id": "NPH-02",
+     "name": "Electrodynamics",
+     "w": 2,
+     "chapters": [
+      "Current Electricity",
+      "Magnetism"
+     ]
+    },
+    {
+     "id": "NPH-03",
+     "name": "Optics & Modern Physics",
+     "w": 2,
+     "chapters": [
+      "Ray Optics",
+      "Modern Physics"
+     ]
+    }
+   ]
+  },
+  "NEET-CHE": {
+   "name": "Chemistry (NEET)",
+   "units": [
+    {
+     "id": "NCH-01",
+     "name": "Physical Chemistry",
+     "w": 2,
+     "chapters": [
+      "Solutions",
+      "Chemical Kinetics"
+     ]
+    },
+    {
+     "id": "NCH-02",
+     "name": "Organic Chemistry",
+     "w": 2,
+     "chapters": [
+      "Biomolecules",
+      "Aldehydes & Ketones"
+     ]
+    },
+    {
+     "id": "NCH-03",
+     "name": "Inorganic Chemistry",
+     "w": 2,
+     "chapters": [
+      "d- & f-Block",
+      "Coordination Compounds"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -12,6 +12,14 @@ a{color:var(--a)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ------------------------------------------------------------------
+   Best-effort copy-lock deterrent for study surfaces (formulas,
+   flashcards, PYQs). This is a light UX nudge, NOT DRM: it only stops
+   casual selection/copy in the browser and is trivially bypassed via
+   view-source, devtools or a fetch of the JSON. Inputs, textareas and
+   contenteditable regions are explicitly exempt so typing/editing works.
+   ------------------------------------------------------------------ */
 .study-lock, .study-lock *{
   -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
   -webkit-touch-callout:none;
@@ -21,3 +29,5 @@ a{color:var(--a)}
   -webkit-user-select:text; -moz-user-select:text; -ms-user-select:text; user-select:text;
   -webkit-touch-callout:default;
 }
+
+#lbBtn{font-size:15px}

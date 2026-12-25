@@ -1,19 +1,15 @@
+/* Kognis design tokens */
 :root{
   --r:16px;
-  --f:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+  --f:'Inter',system-ui,sans-serif;
   --fd:'Sora',var(--f);
   --fm:'JetBrains Mono',ui-monospace,monospace;
+  --a:#4f6ef7; --a2:#8b5cf6;
 }
-[data-theme="light"]{
-  --bg:#eef2f9;--surface:#fff;--soft:#eff3fa;--border:#dfe6f1;
-  --text:#111a2b;--muted:#6b7a90;
-  --shadow:0 1px 2px rgba(16,36,70,.05),0 10px 30px rgba(16,36,70,.07);
-}
-[data-theme="dark"]{
-  --bg:#0b0f17;--surface:#141b26;--soft:#1b2430;--border:#25303f;
-  --text:#e8eef7;--muted:#8d9bb0;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.35);
-}
+[data-theme="light"]{--bg:#eef2f9;--surface:#fff;--soft:#eff3fa;--border:#dfe6f1;--text:#111a2b;--muted:#6b7a90;
+  --shadow:0 1px 2px rgba(16,36,70,.05),0 10px 30px rgba(16,36,70,.07)}
+[data-theme="dark"]{--bg:#0b0f17;--surface:#141b26;--soft:#1b2430;--border:#25303f;--text:#e8eef7;--muted:#8d9bb0;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.35)}
 [data-p="indigo"]{--a:#4f6ef7;--a2:#8b5cf6}
 [data-p="amber"]{--a:#d08324;--a2:#e0a63a}
 [data-p="mint"]{--a:#14a06e;--a2:#4fc08d}

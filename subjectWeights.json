@@ -1,7 +1,13 @@
 {
-  "subjectWeights": {
-    "042": 1,
-    "043": 1,
-    "041": 1
-  }
+ "subjectWeights": {
+  "042": 1.0,
+  "043": 1.0,
+  "041": 1.0,
+  "JEE-PHY": 1.2,
+  "JEE-CHE": 1.0,
+  "JEE-MAT": 1.2,
+  "NEET-BIO": 1.6,
+  "NEET-PHY": 1.0,
+  "NEET-CHE": 1.0
+ }
 }

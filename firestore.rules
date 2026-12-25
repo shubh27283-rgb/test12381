@@ -1,14 +1,44 @@
 rules_version = '2';
+// Kognis — Firestore security rules (server-side mirror of guards.js limits).
 service cloud.firestore {
+  function guardLimits() {
+    return {
+      maxXpPerMin: 120,
+      maxXpPerHour: 900,
+      maxLevelsPerWindow: 2,
+      cooldownMs: 600000,
+      maxFocusMinPerSession: 240
+    };
+  }
   match /databases/{database}/documents {
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read: if request.auth != null && request.auth.uid == uid;
+
+      // Server re-check: XP and focus totals may never decrease, must stay in
+      // numeric bounds, and may not jump beyond the hourly / per-session caps.
+      function xpOk() {
+        let prev = resource.data.stats.xp;
+        let next = request.resource.data.stats.xp;
+        return next >= 0 && next >= prev && (next - prev) <= guardLimits().maxXpPerHour;
+      }
+      function focusOk() {
+        let prev = resource.data.stats.focusMinutesTotal;
+        let next = request.resource.data.stats.focusMinutesTotal;
+        return next >= 0 && next >= prev && (next - prev) <= guardLimits().maxFocusMinPerSession;
+      }
+      function schemaOk() {
+        return request.resource.data.schemaVersion == 3
+          && request.resource.data.profile.stream in ['PCB','PCM','JEE','NEET'];
+      }
+      allow create: if request.auth != null && request.auth.uid == uid;
+      allow update: if request.auth != null && request.auth.uid == uid
+                    && schemaOk() && xpOk() && focusOk();
+      allow delete: if false;
+
       match /{sub=**} {
         allow read, write: if request.auth != null && request.auth.uid == uid;
       }
     }
-    match /{document=**} {
-      allow read, write: if false;
-    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
